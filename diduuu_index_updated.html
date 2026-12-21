@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e5ef">
+<title>For My Diduuu ♡</title>
+<style>
+:root{
+  --pink:#f7dce9;--rose:#a84e78;--deep:#713c59;--ink:#583b4b;
+  --lav:#e9e2f8;--white:#fffafd;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);
+  background:linear-gradient(145deg,#fff8fb,#f8e5ef 48%,#eee8fb);
+  overflow-x:hidden;
+}
+main{max-width:920px;margin:auto;padding:22px 16px 80px;position:relative;z-index:1}
+button{
+  border:0;border-radius:999px;background:#fff0f7;color:#914366;
+  padding:13px 23px;font-size:16px;cursor:pointer;margin-top:15px;
+  box-shadow:0 8px 24px #32182d22;transition:transform .25s,filter .25s;
+  font-family:inherit;
+}
+button:hover{transform:translateY(-3px);filter:brightness(1.04)}
+button:focus-visible{outline:3px solid #a84e78;outline-offset:4px}
+.opening{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 50% 35%,#fffaff,#f3d5e5 65%,#e8def8);
+  transition:opacity 1s ease,visibility 1s ease;overflow:hidden;padding:18px;
+}
+.opening.gone{opacity:0;visibility:hidden;pointer-events:none}
+.open-card{
+  position:relative;z-index:2;padding:32px 23px;max-width:540px;width:94%;
+  background:#ffffffdf;border:1px solid white;border-radius:30px;
+  box-shadow:0 20px 70px #a64f7a33;animation:cardIn 1s cubic-bezier(.2,.8,.2,1) both;
+}
+.open-card h1{font-size:clamp(34px,8vw,54px);font-weight:normal;margin:12px 0;color:var(--rose)}
+.open-card p{line-height:1.7;margin:10px auto;max-width:390px}
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;font:11px Arial,sans-serif;color:#a84e78}
+.heart-reveal{
+  width:94px;height:94px;margin:2px auto 18px;display:grid;place-items:center;
+  font-size:66px;color:#d86d9e;filter:drop-shadow(0 8px 14px #d86d9e55);
+  animation:heartReveal 1.6s ease-in-out infinite;
+}
+.sparkle{position:absolute;color:#d58ab0;pointer-events:none;animation:twinkle 2.2s ease-in-out infinite}
+.sparkle:nth-child(1){top:12%;left:13%;font-size:25px}
+.sparkle:nth-child(2){top:22%;right:12%;font-size:18px;animation-delay:.5s}
+.sparkle:nth-child(3){bottom:17%;left:10%;font-size:20px;animation-delay:1s}
+.sparkle:nth-child(4){bottom:13%;right:14%;font-size:27px;animation-delay:.8s}
+.open-btn{background:linear-gradient(135deg,#d979a5,#a95a89);color:white}
+.music-open{background:linear-gradient(135deg,#f6b4d1,#c5a8ed);color:#713c59}
+.hero{
+  min-height:78vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+  border-radius:28px;background:linear-gradient(#35243a66,#35243a99),url("images/memory3.jpg") center/cover;
+  box-shadow:0 18px 55px #8d557522;
+}
+.hero-inner{padding:32px 20px;color:white;animation:fadeUp 1.2s ease both}
+h1{font-size:clamp(44px,10vw,82px);font-weight:normal;margin:18px 0 10px;text-shadow:0 3px 20px #32182d88}
+.subtitle{font-style:italic;font-size:clamp(17px,4vw,23px)}
+section{margin:48px 0;text-align:center;animation:fadeUp .9s ease both}
+h2{font-size:clamp(28px,6vw,40px);font-weight:normal;color:var(--rose);margin:0 0 13px}
+.intro,.letter,.birthday-note{
+  background:#ffffffc9;border:1px solid #fff;border-radius:24px;padding:25px;
+  line-height:1.85;box-shadow:0 12px 34px #8d557512;
+}
+.nicknames{font:13px Arial,sans-serif;letter-spacing:.08em;color:#a45b7e;margin-top:16px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:22px}
+.memory{
+  margin:0;background:#fff;border:7px solid #fff;border-radius:18px;overflow:hidden;
+  box-shadow:0 8px 25px #75435b1c;transition:transform .35s ease,box-shadow .35s ease;
+}
+.memory:hover{transform:translateY(-6px) rotate(.4deg);box-shadow:0 16px 35px #75435b35}
+.memory img{width:100%;height:245px;object-fit:cover;display:block}
+.memory figcaption{padding:11px 5px 7px;font-style:italic;color:#9b5578}
+.birthday-note{text-align:left;max-width:780px;margin:20px auto;font-size:17px}
+.birthday-note p{margin:0 0 14px}
+.letter{
+  text-align:left;max-width:780px;margin:20px auto;font-size:17px;
+  min-height:280px;white-space:pre-wrap;
+}
+.letter p{margin:0 0 15px}
+.typing-cursor{display:inline-block;width:2px;height:1.1em;background:#a84e78;vertical-align:-2px;margin-left:2px;animation:blink .8s steps(2) infinite}
+.letter-actions{text-align:center}
+.end-screen{
+  margin:55px 0 20px;padding:48px 22px;border-radius:28px;text-align:center;
+  background:linear-gradient(145deg,#fff9fcdd,#eee6fbdd);
+  border:1px solid white;box-shadow:0 16px 45px #8d557522;
+}
+.end-screen .big-heart{font-size:54px;animation:heartbeat 1.4s infinite;display:inline-block}
+.end-screen h2{font-size:clamp(29px,7vw,46px);line-height:1.3}
+.end-screen p{font-size:18px;line-height:1.8}
+footer{text-align:center;color:#a46b88;font:12px Arial,sans-serif;letter-spacing:.08em;margin-top:42px}
+.hidden{display:none!important}
+.music-dock{
+  position:fixed;right:14px;bottom:14px;z-index:30;background:#ffffffeb;
+  border:1px solid white;border-radius:999px;padding:7px 12px;box-shadow:0 7px 24px #75435b22;
+}
+.music-dock button{margin:0;padding:10px 15px;font-size:14px;box-shadow:none;background:linear-gradient(135deg,#f6b4d1,#c5a8ed);color:#713c59}
+.float-heart{
+  position:fixed;bottom:-45px;z-index:25;pointer-events:none;color:#d86d9e;
+  text-shadow:0 3px 10px #c65b8b33;animation:rise linear forwards;
+}
+.confetti{position:fixed;top:-25px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes heartReveal{0%,100%{transform:scale(.82) rotate(-7deg);opacity:.78}50%{transform:scale(1.12) rotate(7deg);opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(35px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:520px){main{padding:14px 12px 80px}.hero{min-height:70vh}.intro,.letter,.birthday-note{padding:20px}.memory img{height:230px}.music-dock{right:9px;bottom:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="opening" id="opening">
+  <span class="sparkle">✧</span><span class="sparkle">✦</span>
+  <span class="sparkle">♡</span><span class="sparkle">✧</span>
+  <div class="open-card">
+    <div class="heart-reveal">💗</div>
+    <div class="eyebrow">A tiny surprise for someone special</div>
+    <h1>For My Diduuu ♡</h1>
+    <p>Bot, Butki, Chota Don…<br>Your little birthday world is waiting.</p>
+    <button class="music-open" id="openingMusicBtn" type="button">♡ Play Our Song ♡</button>
+    <br>
+    <button class="open-btn" type="button" onclick="startSurprise()">Tap to open your surprise ♡</button>
+  </div>
+</div>
+
+<audio id="birthdaySong" loop preload="auto">
+  <source src="sang-rahiyo.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-dock">
+  <button id="musicBtn" type="button">♡ Play Our Song ♡</button>
+</div>
+
+<main>
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow" style="color:#ffe8f3">A little surprise made with love</div>
+      <h1>For My Diduuu ♡</h1>
+      <div class="subtitle">To my Bot, my Butki, my Chota Don...</div>
+      <button type="button" onclick="document.getElementById('birthday-note').scrollIntoView({behavior:'smooth'})">A little message for you ♡</button>
+    </div>
+  </div>
+
+  <section id="note">
+    <h2>Hey, Diduuu! ♡</h2>
+    <div class="intro">
+      <p>Today is all about you, Disha. I made this little corner of the internet just for you — filled with memories, words, and all the love that sometimes is difficult to say out loud.</p>
+      <div class="nicknames">BOT 🤖 &nbsp; • &nbsp; BUTKI 🎀 &nbsp; • &nbsp; CHOTA DON 😎</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Our little memories</h2>
+    <p>Different moments, same favourite person. ♡</p>
+    <div class="gallery">
+      <figure class="memory"><img src="images/memory1.jpg" alt="Free Fire memory 1"><figcaption>One more little memory ♡</figcaption></figure>
+      <figure class="memory"><img src="images/memory2.jpg" alt="Free Fire memory 2"><figcaption>One more little memory ♡</figcaption></figure>
+      <figure class="memory"><img src="images/memory3.jpg" alt="Free Fire memory 3"><figcaption>One more little memory ♡</figcaption></figure>
+      <figure class="memory"><img src="images/memory4.jpg" alt="Free Fire memory 4"><figcaption>One more little memory ♡</figcaption></figure>
+      <figure class="memory"><img src="images/memory5.jpg" alt="Free Fire memory 5"><figcaption>One more little memory ♡</figcaption></figure>
+      <figure class="memory"><img src="images/memory6.jpg" alt="Free Fire memory 6"><figcaption>One more little memory ♡</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="birthday-note">
+    <h2>A Birthday Note for My Disha ♡</h2>
+    <div class="birthday-note">
+      <p>Happy Birthday, Disha! 🎂💗</p>
+      <p>Some people come into our lives and make even the simplest moments feel special. You are one of those people. Your silly talks, your little dramas, your laughter, and even your Chota Don attitude make you uniquely you.</p>
+      <p>I hope this new year of your life brings you endless happiness, peaceful days, beautiful surprises, good health, and the courage to follow every dream in your heart. Whenever life feels difficult, I hope you remember how special and loved you are.</p>
+      <p>You will always be my Bot, my Butki, and my favourite Chota Don. No matter how far away we are, you will always have a special place in my heart. Keep smiling, keep being your wonderful self, and never forget that you deserve the very best.</p>
+      <p>Today, this little website is my way of sending you a big birthday hug across the distance. Happy Birthday once again, Diduuu. I’m so lucky to have you in my life. ♡</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>A Letter Across the Distance 💌</h2>
+    <p>Some words take a little time… so let them appear one by one.</p>
+    <div class="letter" id="typedLetter" aria-live="polite">
+      <span id="typedText"></span><span class="typing-cursor" id="cursor"></span>
+    </div>
+    <div class="letter-actions">
+      <button type="button" id="typeLetterBtn">Read my letter ♡</button>
+    </div>
+  </section>
+
+  <section class="end-screen">
+    <div class="big-heart">💗</div>
+    <h2>One Day, We'll Celebrate Together ♡</h2>
+    <p>One day, there won't be a screen between us, no distance to count, and no need to send birthday wishes from far away.</p>
+    <p>We'll laugh, take lots of pictures, make new memories, and celebrate your special day together. Until that day comes, please remember that you are loved — today and always.</p>
+    <div class="end">Happy Birthday, Diduuu! 🎂</div>
+    <p>24 December • A day made a little more special because you were born.</p>
+  </section>
+
+  <footer>MADE WITH LOVE ♡ JUST FOR DISHA</footer>
+</main>
+
+<script>
+const song = document.getElementById("birthdaySong");
+const musicBtn = document.getElementById("musicBtn");
+const openingMusicBtn = document.getElementById("openingMusicBtn");
+
+function updateMusicButtons(isPlaying) {
+  musicBtn.textContent = isPlaying ? "♡ Pause Song ♡" : "♡ Play Our Song ♡";
+  openingMusicBtn.textContent = isPlaying ? "♡ Song is Playing ♡" : "♡ Play Our Song ♡";
+}
+
+async function toggleMusic() {
+  if (song.paused) {
+    try {
+      await song.play();
+      updateMusicButtons(true);
+    } catch (error) {
+      updateMusicButtons(false);
+      alert("Music could not play. Please check that sang-rahiyo.mp3 is in the same folder as this HTML file.");
+    }
+  } else {
+    song.pause();
+    updateMusicButtons(false);
+  }
+}
+musicBtn.addEventListener("click", toggleMusic);
+openingMusicBtn.addEventListener("click", toggleMusic);
+song.addEventListener("ended", () => updateMusicButtons(false));
+song.addEventListener("pause", () => updateMusicButtons(false));
+song.addEventListener("play", () => updateMusicButtons(true));
+
+function burstHearts(count = 28) {
+  const symbols = ["♡","💗","💕","♥","💖","✧"];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("span");
+    el.className = "float-heart";
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = (Math.random() * 100) + "vw";
+    el.style.fontSize = (15 + Math.random() * 24) + "px";
+    el.style.animationDuration = (5 + Math.random() * 5) + "s";
+    el.style.animationDelay = (Math.random() * 1.5) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 11500);
+  }
+}
+function confettiBurst() {
+  const bits = ["✦","✧","♡","♥","🎀","✨"];
+  for (let i = 0; i < 55; i++) {
+    const el = document.createElement("span");
+    el.className = "confetti";
+    el.textContent = bits[Math.floor(Math.random() * bits.length)];
+    el.style.left = (Math.random() * 100) + "vw";
+    el.style.fontSize = (12 + Math.random() * 18) + "px";
+    el.style.animationDuration = (3 + Math.random() * 3) + "s";
+    el.style.color = ["#d66d9c","#a98bd5","#f1a9c5","#ffffff"][i % 4];
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6500);
+  }
+}
+function startSurprise() {
+  const opening = document.getElementById("opening");
+  opening.classList.add("gone");
+  burstHearts(65);
+  confettiBurst();
+  setTimeout(() => opening.style.display = "none", 1050);
+}
+window.addEventListener("load", () => burstHearts(18));
+
+// Gentle floating hearts continue across the whole website.
+setInterval(() => {
+  const heart = document.createElement("span");
+  heart.className = "float-heart";
+  heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 13) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9500);
+}, 850);
+
+// Type the long-distance letter when the reader taps the button.
+const letterText = `Dear Diduuu,
+
+Happy Birthday, Disha! ♡
+
+I wish I could be there with you today, celebrating, laughing, teasing you, and making this birthday one of your happiest memories. Even though we are far away right now, please know that distance can never make the bond and affection I have for you any smaller.
+
+I miss the little moments — our random conversations, our silly jokes, and all the memories that make me smile. You may be my Bot, my Butki, and my Chota Don, but most importantly, you are someone I am truly grateful to have in my life.
+
+I hope this year gives you countless reasons to smile. May your dreams come closer, may your worries feel lighter, and may you always find people and moments that make you feel appreciated. Whenever you need a reminder, remember that someone far away is cheering for you and wishing the very best for you.
+
+And I have one little wish: one day, we will celebrate your birthday together. No messages through a screen, no wishing from far away — just us, lots of laughter, pictures, and memories we can keep forever.
+
+Until that day, take care of yourself, keep smiling, and stay the same wonderful Disha.
+
+With lots of love,
+Your little brother ♡`;
+
+const typedText = document.getElementById("typedText");
+const cursor = document.getElementById("cursor");
+const typeButton = document.getElementById("typeLetterBtn");
+let typingTimer = null;
+let typingIndex = 0;
+let hasTyped = false;
+
+typeButton.addEventListener("click", () => {
+  if (hasTyped) {
+    typedText.textContent = "";
+    typingIndex = 0;
+    hasTyped = false;
+    typeButton.textContent = "Read my letter again ♡";
+  }
+  if (typingTimer) clearInterval(typingTimer);
+  typeButton.disabled = true;
+  typeButton.textContent = "Writing your letter…";
+  typingTimer = setInterval(() => {
+    typedText.textContent += letterText.charAt(typingIndex);
+    typingIndex++;
+    if (typingIndex >= letterText.length) {
+      clearInterval(typingTimer);
+      typingTimer = null;
+      hasTyped = true;
+      cursor.classList.add("hidden");
+      typeButton.disabled = false;
+      typeButton.textContent = "Read my letter again ♡";
+    }
+  }, 27);
+});
+</script>
+</body>
+</html>
